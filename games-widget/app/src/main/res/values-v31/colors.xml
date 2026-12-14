@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You, light: surface + primary/secondary/tertiary containers. -->
+    <color name="widget_surface">@android:color/system_neutral1_50</color>
+    <color name="chip_1">@android:color/system_accent1_100</color>
+    <color name="on_chip_1">@android:color/system_accent1_900</color>
+    <color name="chip_2">@android:color/system_accent2_100</color>
+    <color name="on_chip_2">@android:color/system_accent2_900</color>
+    <color name="chip_3">@android:color/system_accent3_100</color>
+    <color name="on_chip_3">@android:color/system_accent3_900</color>
+</resources>

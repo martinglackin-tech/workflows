@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Games Widget</string>
+    <string name="widget_label">Daily games</string>
+    <string name="widget_description">Boreen, Wordle and the Guardian quick crossword, opened in Vivaldi</string>
+    <string name="boreen">Boreen</string>
+    <string name="wordle">Wordle</string>
+    <string name="crossword">Crossword</string>
+    <string name="info_text">Long-press your home screen, choose Widgets, and add \"Daily games\". It is one row high and can be stretched sideways. Its colours follow your wallpaper (Material You, Android 12+).</string>
+    <string name="info_vivaldi_found">Vivaldi found: links will open in Vivaldi.</string>
+    <string name="info_vivaldi_missing">Vivaldi is not installed: links will open in your default browser.</string>
+</resources>

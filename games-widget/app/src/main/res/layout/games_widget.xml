@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="5dp"
+    android:background="@drawable/widget_bg">
+
+    <LinearLayout
+        android:id="@+id/btn_boreen"
+        style="@style/GameChip"
+        android:background="@drawable/chip_1">
+        <ImageView style="@style/GameIcon" android:src="@drawable/ic_route"
+            android:tint="@color/on_chip_1" />
+        <TextView style="@style/GameLabel" android:text="@string/boreen"
+            android:textColor="@color/on_chip_1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_wordle"
+        style="@style/GameChip"
+        android:layout_marginStart="5dp"
+        android:background="@drawable/chip_2">
+        <ImageView style="@style/GameIcon" android:src="@drawable/ic_tiles"
+            android:tint="@color/on_chip_2" />
+        <TextView style="@style/GameLabel" android:text="@string/wordle"
+            android:textColor="@color/on_chip_2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_crossword"
+        style="@style/GameChip"
+        android:layout_marginStart="5dp"
+        android:background="@drawable/chip_3">
+        <ImageView style="@style/GameIcon" android:src="@drawable/ic_crossword"
+            android:tint="@color/on_chip_3" />
+        <TextView style="@style/GameLabel" android:text="@string/crossword"
+            android:textColor="@color/on_chip_3" />
+    </LinearLayout>
+</LinearLayout>

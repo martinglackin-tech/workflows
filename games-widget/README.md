@@ -8,7 +8,7 @@ A one-row Android home-screen widget with three buttons:
 | Wordle | https://www.nytimes.com/games/wordle/index.html |
 | Crossword | today's Guardian quick crossword (https://www.theguardian.com/crosswords/quick/<number>) |
 
-- **Opens in Vivaldi** (stable, or Snapshot if that's what is installed). If Vivaldi isn't installed, it uses your default browser.
+- **Opens in Vivaldi as a Custom Tab**: the game fills the screen under a thin bar with a close button, without Vivaldi's address bar, tabs or toolbar, and keeps your Vivaldi logins and saved progress. If Vivaldi isn't installed, it uses your default browser.
 - **Material You**: on Android 12+ the background and the three buttons take their colours from your wallpaper (all three buttons share one tone) and switch with light/dark mode. Older Android gets a fixed green palette.
 - **One row high**, 4 cells wide by default; it stretches sideways only.
 

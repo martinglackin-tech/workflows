@@ -5,6 +5,10 @@
     <queries>
         <package android:name="com.vivaldi.browser" />
         <package android:name="com.vivaldi.browser.snapshot" />
+        <!-- To check that Vivaldi can open Custom Tabs. -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
     </queries>
 
     <application

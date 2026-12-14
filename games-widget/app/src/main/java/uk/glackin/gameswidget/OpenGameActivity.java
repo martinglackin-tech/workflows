@@ -29,19 +29,49 @@ public class OpenGameActivity extends Activity {
         super.onCreate(savedInstanceState);
         String url = getIntent().getStringExtra(EXTRA_URL);
         if (CROSSWORD.equals(url)) url = todaysQuickCrosswordUrl();
-        if (url != null) {
-            Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                    .addCategory(Intent.CATEGORY_BROWSABLE)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            String browser = GamesWidgetProvider.findVivaldi(this);
-            if (browser != null) view.setPackage(browser);
-            try {
-                startActivity(view);
-            } catch (ActivityNotFoundException e) {
-                startActivity(view.setPackage(null));
+        if (url != null) openInBrowser(Uri.parse(url));
+        finish();
+    }
+
+    private static final String CUSTOM_TABS_SERVICE = "android.support.customtabs.action.CustomTabsService";
+
+    /**
+     * Opens the page as a Custom Tab in Vivaldi: the game fills the screen under a thin
+     * bar, without Vivaldi's address bar, tabs or toolbar. Falls back to a normal
+     * Vivaldi tab, then to the default browser.
+     */
+    private void openInBrowser(Uri uri) {
+        String browser = GamesWidgetProvider.findVivaldi(this);
+        Intent view = new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE);
+        if (browser != null) {
+            view.setPackage(browser);
+            if (supportsCustomTabs(browser)) {
+                Bundle session = new Bundle();
+                session.putBinder("android.support.customtabs.extra.SESSION", null);
+                view.putExtras(session);
+                view.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", getColor(R.color.chip));
+                view.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);   // show the page title
+                view.putExtra("androidx.browser.customtabs.extra.SHARE_STATE", 2);         // no share button
+                view.putExtra("androidx.browser.customtabs.extra.COLOR_SCHEME", 0);        // follow light/dark mode
+                try {
+                    startActivity(view);   // no NEW_TASK: a Custom Tab opens in this task
+                    return;
+                } catch (ActivityNotFoundException ignored) {
+                    // fall through to a normal tab
+                }
             }
         }
-        finish();
+        view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(view);
+        } catch (ActivityNotFoundException e) {
+            startActivity(view.setPackage(null));
+        }
+    }
+
+    private boolean supportsCustomTabs(String pkg) {
+        Intent service = new Intent(CUSTOM_TABS_SERVICE).setPackage(pkg);
+        return !getPackageManager().queryIntentServices(service, 0).isEmpty();
     }
 
     /** The quick crossword runs Monday to Saturday; none on Sundays or Christmas Day. */

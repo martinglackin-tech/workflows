@@ -85,8 +85,8 @@ public class OpenGameActivity extends Activity {
     private static int toolbarColorFor(Uri uri) {
         String host = uri.getHost() == null ? "" : uri.getHost();
         if (host.endsWith("boreen.co.uk")) return 0xFF0A1618;      // Boreen's dark page
-        if (host.endsWith("theguardian.com")) return 0xFF052962;   // Guardian navy masthead
-        return 0xFFFFFFFF;                                          // Wordle's white page
+        if (host.endsWith("theguardian.com")) return 0xFF041F4A;   // Guardian "My account" band at the top of the page
+        return 0xFFE3E3E1;                                          // Wordle's grey start screen
     }
 
     private boolean supportsCustomTabs(String pkg) {

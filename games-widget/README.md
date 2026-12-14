@@ -9,7 +9,7 @@ A one-row Android home-screen widget with three buttons:
 | Crossword | today's Guardian quick crossword (https://www.theguardian.com/crosswords/quick/<number>) |
 
 - **Opens in Vivaldi** (stable, or Snapshot if that's what is installed). If Vivaldi isn't installed, it uses your default browser.
-- **Material You**: on Android 12+ the background and the three buttons take their colours from your wallpaper (primary, secondary and tertiary tones) and switch with light/dark mode. Older Android gets a fixed green palette.
+- **Material You**: on Android 12+ the background and the three buttons take their colours from your wallpaper (all three buttons share one tone) and switch with light/dark mode. Older Android gets a fixed green palette.
 - **One row high**, 4 cells wide by default; it stretches sideways only.
 
 ## Install

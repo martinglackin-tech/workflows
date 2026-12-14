@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.SparseArray;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -49,10 +50,21 @@ public class OpenGameActivity extends Activity {
                 Bundle session = new Bundle();
                 session.putBinder("android.support.customtabs.extra.SESSION", null);
                 view.putExtras(session);
-                view.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", getColor(R.color.chip));
-                view.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);   // show the page title
+                int bar = toolbarColorFor(uri);
+                view.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", bar);
+                // The same colour for light and dark mode, so it always matches the page.
+                Bundle scheme = new Bundle();
+                scheme.putInt("android.support.customtabs.extra.TOOLBAR_COLOR", bar);
+                scheme.putInt("androidx.browser.customtabs.extra.NAVIGATION_BAR_COLOR", bar);
+                SparseArray<Bundle> schemes = new SparseArray<>();
+                schemes.put(1, scheme);   // light
+                schemes.put(2, scheme);   // dark
+                Bundle params = new Bundle();
+                params.putSparseParcelableArray("androidx.browser.customtabs.extra.COLOR_SCHEME_PARAMS", schemes);
+                view.putExtras(params);
+                view.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 0);   // URL only, no page title
+                view.putExtra("android.support.customtabs.extra.ENABLE_URLBAR_HIDING", true); // bar slides away as you scroll
                 view.putExtra("androidx.browser.customtabs.extra.SHARE_STATE", 2);         // no share button
-                view.putExtra("androidx.browser.customtabs.extra.COLOR_SCHEME", 0);        // follow light/dark mode
                 try {
                     startActivity(view);   // no NEW_TASK: a Custom Tab opens in this task
                     return;
@@ -67,6 +79,14 @@ public class OpenGameActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             startActivity(view.setPackage(null));
         }
+    }
+
+    /** The top bar takes the colour of the top of each game's page. */
+    private static int toolbarColorFor(Uri uri) {
+        String host = uri.getHost() == null ? "" : uri.getHost();
+        if (host.endsWith("boreen.co.uk")) return 0xFF0A1618;      // Boreen's dark page
+        if (host.endsWith("theguardian.com")) return 0xFF052962;   // Guardian navy masthead
+        return 0xFFFFFFFF;                                          // Wordle's white page
     }
 
     private boolean supportsCustomTabs(String pkg) {

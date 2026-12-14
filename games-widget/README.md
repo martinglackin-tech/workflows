@@ -6,7 +6,7 @@ A one-row Android home-screen widget with three buttons:
 |---|---|
 | Boreen | https://boreen.co.uk/ |
 | Wordle | https://www.nytimes.com/games/wordle/index.html |
-| Crossword | https://www.theguardian.com/crosswords/series/quick (latest Guardian quick crosswords) |
+| Crossword | today's Guardian quick crossword (https://www.theguardian.com/crosswords/quick/<number>) |
 
 - **Opens in Vivaldi** (stable, or Snapshot if that's what is installed). If Vivaldi isn't installed, it uses your default browser.
 - **Material You**: on Android 12+ the background and the three buttons take their colours from your wallpaper (primary, secondary and tertiary tones) and switch with light/dark mode. Older Android gets a fixed green palette.
@@ -32,3 +32,12 @@ workflow does this on every push to `games-widget/`.
 
 Note: each Actions build is signed with a fresh debug key, so to install a
 newer build over an older one, uninstall the old one first.
+
+## Today's crossword
+
+Each tap goes through a small invisible activity (`OpenGameActivity`) that
+works out the address at that moment, so the Crossword button always opens
+today's Guardian quick crossword (Saturday's on a Sunday). The number is
+counted from No 17,656 on Mon 7 Dec 2026, one puzzle every Monday to
+Saturday, none on Christmas Day. If the Guardian skips another day, change
+`QUICK_REF_DATE` / `QUICK_REF_NO` in `OpenGameActivity.java`.

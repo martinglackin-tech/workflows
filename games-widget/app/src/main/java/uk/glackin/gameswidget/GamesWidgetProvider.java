@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.widget.RemoteViews;
 
 /** One-row widget with three buttons that open daily games in Vivaldi. */
@@ -20,7 +19,7 @@ public class GamesWidgetProvider extends AppWidgetProvider {
 
     static final String URL_BOREEN = "https://boreen.co.uk/";
     static final String URL_WORDLE = "https://www.nytimes.com/games/wordle/index.html";
-    static final String URL_CROSSWORD = "https://www.theguardian.com/crosswords/series/quick";
+    static final String URL_CROSSWORD = OpenGameActivity.CROSSWORD; // worked out at tap time
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
@@ -35,11 +34,10 @@ public class GamesWidgetProvider extends AppWidgetProvider {
     }
 
     private static PendingIntent open(Context context, String url, String browser, int requestCode) {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                .addCategory(Intent.CATEGORY_BROWSABLE)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        // If Vivaldi is missing, fall back to the default browser.
-        if (browser != null) intent.setPackage(browser);
+        // Goes through OpenGameActivity so the address (today's crossword) is decided at the tap.
+        Intent intent = new Intent(context, OpenGameActivity.class)
+                .putExtra(OpenGameActivity.EXTRA_URL, url)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
         return PendingIntent.getActivity(context, requestCode, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

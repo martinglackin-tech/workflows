@@ -1,0 +1,6 @@
+{"level": 3, "use": "personal", "core": "three buttons in one row: Boreen, Wordle, today's Guardian quick crossword", "asked": "only one row high and Material You themeable", "theme": null, "manner": null, "build": "bike", "ideas": [
+  {"name": "Three tonal keys", "body": "keys: three equal tonal pills side by side, icon and name", "move": "keys", "holds": "each key one game, crossword key shows today's number", "own": false, "ground": "roles", "rows": "none", "fit": 5, "calm": false},
+  {"name": "Tiles row", "body": "keys: each game a square tile with a letter tile glyph", "move": "tiles", "holds": "tile per game", "own": false, "ground": "roles", "rows": "none", "fit": 4, "calm": false},
+  {"name": "Split bands", "body": "split: three colour bands primary, secondary, tertiary", "move": "split", "holds": "band per game", "own": false, "ground": "roles", "rows": "none", "fit": 4, "calm": false},
+  {"name": "Plain labels", "body": "type and one box: three text buttons in one box", "move": "keys", "holds": "label per game", "own": false, "ground": "roles", "rows": "none", "fit": 3, "calm": true}
+]}

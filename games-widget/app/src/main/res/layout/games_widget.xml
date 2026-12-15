@@ -20,7 +20,7 @@
             <TextView style="@style/GameLabel" android:text="@string/boreen" />
         </LinearLayout>
 
-        <View style="@style/GameDivider" />
+        <FrameLayout style="@style/GameDivider" />
 
         <LinearLayout
             android:id="@+id/btn_wordle"
@@ -29,7 +29,7 @@
             <TextView style="@style/GameLabel" android:text="@string/wordle" />
         </LinearLayout>
 
-        <View style="@style/GameDivider" />
+        <FrameLayout style="@style/GameDivider" />
 
         <LinearLayout
             android:id="@+id/btn_crossword"

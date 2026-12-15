@@ -10,7 +10,7 @@ A one-row Android home-screen widget with three buttons:
 
 - **Opens in Vivaldi as a Custom Tab**: the game fills the screen under a thin bar with a close button, without Vivaldi's address bar, tabs or toolbar, and keeps your Vivaldi logins and saved progress. If Vivaldi isn't installed, it uses your default browser.
 - **Material You**: on Android 12+ the background and the three buttons take their colours from your wallpaper (all three buttons share one tone) and switch with light/dark mode. Older Android gets a fixed green palette.
-- **One row high**: a slim pill like the Google search bar, centred in its cell; it stretches sideways only.
+- **One row high**: a pill like the Google search bar, filling its row; it stretches sideways only.
 
 ## Install
 

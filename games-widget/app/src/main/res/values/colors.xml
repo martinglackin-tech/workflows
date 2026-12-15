@@ -2,7 +2,6 @@
 <resources>
     <color name="widget_surface">#FFF1E8</color>
     <color name="chip">#FFDBC8</color>
-    <color name="icon_tint">#8C5431</color>
-    <color name="divider">#EBCDB9</color>
+    <color name="chip_strong">#E0A27C</color>
     <color name="on_chip">#2E1500</color>
 </resources>

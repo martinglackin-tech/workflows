@@ -1,42 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Option C: a pill like the Google search bar, filling its row of the home screen. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_bg">
 
     <LinearLayout
-        android:id="@android:id/background"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="8dp"
-        android:background="@drawable/widget_bg">
-
-        <LinearLayout
-            android:id="@+id/btn_boreen"
-            style="@style/GameSegment">
+        android:id="@+id/btn_boreen"
+        style="@style/GameChip">
+        <FrameLayout style="@style/GameIconBlock">
             <ImageView style="@style/GameIcon" android:src="@drawable/ic_route" />
-            <TextView style="@style/GameLabel" android:text="@string/boreen" />
-        </LinearLayout>
-
-        <FrameLayout style="@style/GameDivider" />
-
-        <LinearLayout
-            android:id="@+id/btn_wordle"
-            style="@style/GameSegment">
-            <ImageView style="@style/GameIcon" android:src="@drawable/ic_tiles" />
-            <TextView style="@style/GameLabel" android:text="@string/wordle" />
-        </LinearLayout>
-
-        <FrameLayout style="@style/GameDivider" />
-
-        <LinearLayout
-            android:id="@+id/btn_crossword"
-            style="@style/GameSegment"
-            android:layout_weight="1.15">
-            <ImageView style="@style/GameIcon" android:src="@drawable/ic_crossword" />
-            <TextView style="@style/GameLabel" android:text="@string/crossword" />
-        </LinearLayout>
+        </FrameLayout>
+        <TextView style="@style/GameLabel" android:text="@string/boreen" />
     </LinearLayout>
-</FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_wordle"
+        style="@style/GameChip"
+        android:layout_marginStart="6dp">
+        <FrameLayout style="@style/GameIconBlock">
+            <ImageView style="@style/GameIcon" android:src="@drawable/ic_tiles" />
+        </FrameLayout>
+        <TextView style="@style/GameLabel" android:text="@string/wordle" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_crossword"
+        style="@style/GameChip"
+        android:layout_marginStart="6dp">
+        <FrameLayout style="@style/GameIconBlock">
+            <ImageView style="@style/GameIcon" android:src="@drawable/ic_crossword" />
+        </FrameLayout>
+        <TextView style="@style/GameLabel" android:text="@string/crossword" />
+    </LinearLayout>
+</LinearLayout>
